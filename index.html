@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riddle Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>Riddle Generator</h1>
+    <button onclick="riddleData('funny')">Funny</button>
+    <button onclick="riddleData('math')">Math</button>
+    <button onclick="riddleData('logic')">Logic</button>
+    <button onclick="riddleData('mystery')">Mystery</button>
+    <button onclick="riddleData('science')">Science</button>
+    
+    <p id="riddle"></p>
+
+    <script>
+    function riddleData(term="funny") {
+    fetch(`https://riddles-api-eight.vercel.app/${term}`)
+        .then(response => response.json())  
+        .then(data =>   {
+            
+            document.getElementById("riddle").innerHTML = data.riddle;
+            console.log(data)})   
+
+    }
+     
+    riddleData()
+
+    </script>
+    <button onclick="riddleData('show answer')">Show Answer</button>
+</body>
+</html>
